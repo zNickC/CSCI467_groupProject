@@ -9,11 +9,11 @@
         Generate the Associate and Quote Database
 */
 -- Begin the database generation from scratch
-DROP TABLE IF IT EXISTS Quote;
-DROP TABLE IF IT EXISTS Associate;
-DROP TABLE IF IT EXISTS Customer;
-DROP TABLE IF IT EXISTS LineItem;
-DROP TABLE IF IT EXISTS SecretNote;
+DROP TABLE IF EXISTS Quote;
+DROP TABLE IF EXISTS Associate;
+DROP TABLE IF EXISTS Customer;
+DROP TABLE IF EXISTS LineItem;
+DROP TABLE IF EXISTS SecretNote;
 
 -- Associate(AssociateId, Name, Passwd, Address, Commission)
 CREATE TABLE IF NOT EXISTS Associate (
