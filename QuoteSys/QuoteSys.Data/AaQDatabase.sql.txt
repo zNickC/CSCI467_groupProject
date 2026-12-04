@@ -10,10 +10,13 @@
 */
 -- Begin the database generation from scratch
 DROP TABLE IF EXISTS Quote;
-DROP TABLE IF EXISTS Associate;
-DROP TABLE IF EXISTS Customer;
 DROP TABLE IF EXISTS LineItem;
 DROP TABLE IF EXISTS SecretNote;
+DROP TABLE IF EXISTS Customer;
+DROP TABLE IF EXISTS Associate;
+
+
+
 
 -- Associate(AssociateId, Name, Passwd, Address, Commission)
 CREATE TABLE IF NOT EXISTS Associate (
@@ -21,7 +24,7 @@ CREATE TABLE IF NOT EXISTS Associate (
     Name VARCHAR(50),
     Passwd VARCHAR(20),
     Address VARCHAR(50),
-    Commission DOUBLE
+    Commission DOUBLE,
 
     PRIMARY KEY(AssociateId)
 );
@@ -31,7 +34,8 @@ CREATE TABLE IF NOT EXISTS Associate (
 CREATE TABLE IF NOT EXISTS LineItem (
     LineItemId INT UNIQUE NOT NULL AUTO_INCREMENT,
     Description VARCHAR(50),
-    Amount DOUBLE
+    Amount DOUBLE,
+    QuoteId INT,
 
     PRIMARY KEY(LineItemId)
 );
@@ -40,6 +44,7 @@ CREATE TABLE IF NOT EXISTS LineItem (
 CREATE TABLE IF NOT EXISTS SecretNote (
     SecretNoteId INT UNIQUE NOT NULL AUTO_INCREMENT,
     Description VARCHAR(50),
+    QuoteId INT,
 
     PRIMARY KEY(SecretNoteId)
 );
@@ -53,8 +58,7 @@ CREATE TABLE IF NOT EXISTS Customer (
     Street VARCHAR(50),
     Contact VARCHAR(50),
     
-    PRIMARY KEY(CustomerId),
-    FOREIGN KEY(CustomerId) REFERENCES customer(id)
+    PRIMARY KEY(CustomerId)
 );
 
 -- Quote(QuoteId, AssociateId, CustomerId, LineItemId, SecretNoteId, IsPercent, Discount, Status)
@@ -62,15 +66,17 @@ CREATE TABLE IF NOT EXISTS Quote (
     QuoteId INT UNIQUE NOT NULL AUTO_INCREMENT,
     AssociateId INT,
     CustomerId INT,
-    LineItemId INT,
-    SecretNoteId INT,
     IsPercent CHAR(1),
     Discount DOUBLE,
-    Status VARCHAR(50)
+    Status VARCHAR(50),
 
     PRIMARY KEY(QuoteId),
     FOREIGN KEY(AssociateId) REFERENCES Associate(AssociateId),
-    FOREIGN KEY(CustomerId) REFERENCES customers(id),
-    FOREIGN KEY(LineItemId) REFERENCES LineItem(LineItemId),
-    FOREIGN KEY(SecretNoteId) REFERENCES SecretNote(SecretNoteId)
+    FOREIGN KEY(CustomerId) REFERENCES Customer(CustomerId)
 );
+-- this is for multiple Line items
+ALTER TABLE LineItem
+ADD FOREIGN KEY(QuoteId) REFERENCES Quote(QuoteId);
+ALTER TABLE SecretNote
+ADD FOREIGN KEY(QuoteId) REFERENCES Quote(quoteId);
+
